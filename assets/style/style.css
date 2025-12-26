@@ -1,0 +1,224 @@
+:root {
+  --bg-black: #000;
+  --text-white: #fff;
+}
+
+@font-face {
+  font-family: "Science_Gothic";
+  src: url(../fonts/Science_Gothic/static/ScienceGothic-Regular.ttf);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: "Science_Gothic";
+  height: 100vh;
+  margin: 0px;
+}
+
+.header {
+  position: fixed;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background-color: var(--bg-black);
+  padding-top: 20px;
+  padding-bottom: 20px;
+  color: var(--text-white);
+  height: auto;
+}
+
+.header_nav {
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+
+.main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.carousel_item {
+  overflow: hidden;
+  height: 100%;
+}
+
+.img {
+  display: block;
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.carousel_inner {
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: row;
+  position: static;
+  height: 100%;
+  flex-wrap: nowrap;
+  transition: all 10s;
+}
+
+.carousel_item {
+  display: flex;
+  flex: 0 0 100%;
+  width: 100vw;
+  height: 100%;
+  position: relative;
+  scroll-snap-align: center;
+  animation-name: scroll;
+  transition: all 3s;
+  align-items: end;
+}
+
+.carousel_item > picture {
+  width: 100vw;
+  object-fit: cover;
+  overflow: hidden;
+  height: 100%;
+}
+
+.carousel_gradient {
+  bottom: 0;
+  animation-duration: 2s;
+  transition: all 3s;
+  opacity: 0.65;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 163, 217, 1) 0%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#a6000000', endColorstr='#00000000',GradientType=0 ); /* IE6-9 */
+}
+
+.carousel_footer {
+  display: flex;
+  justify-content: center;
+  color: var(--text-white);
+  border: #fff 5px solid;
+  bottom: -280px;
+  border-radius: 100% 100% 0% 0%;
+  position: fixed;
+  background-color: var(--bg-black);
+  width: 100%;
+  z-index: 4;
+}
+
+.carousel_nav {
+  display: flex;
+  flex-direction: row;
+  height: 50%;
+  align-items: center;
+  column-gap: 30px;
+}
+
+.carousel_perv {
+  border-bottom: #fff 2px solid;
+  cursor: pointer;
+}
+.carousel_next {
+  border-bottom: #fff 2px solid;
+  cursor: pointer;
+}
+
+.right > .img-hero {
+  animation-name: anime_up;
+  animation-duration: 2s;
+  animation-fill-mode: both;
+}
+
+.left > .img-hero {
+  animation-name: anime_down;
+  animation-duration: 2s;
+  animation-fill-mode: both;
+}
+
+.carousel_title {
+  text-transform: uppercase;
+}
+
+@keyframes gradient {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.65;
+  }
+}
+
+@keyframes scroll {
+  from {
+    scroll-snap-align: none;
+  }
+  to {
+    scroll-snap-align: center;
+  }
+}
+
+@keyframes anime_up {
+  from {
+    transform: translateX(100%);
+    height: 10px;
+  }
+  to {
+    transform: translateX(0%);
+    height: 100%;
+  }
+}
+
+@keyframes anime_down {
+  from {
+    transform: translateX(-100%);
+    height: 10px;
+  }
+  to {
+    transform: translateX(0%);
+    height: 100%;
+  }
+}
+
+.img-hero {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  object-fit: cover;
+  bottom: -20%;
+  transform: translateX(0%);
+}
+
+.img-hero > img {
+  object-fit: contain;
+}
+
+@media (min-width: 1440px) {
+  .carousel_footer {
+    height: 50vh;
+  }
+}
+@media (max-width: 1440px) {
+  .carousel_footer {
+    height: 70vh;
+  }
+}
